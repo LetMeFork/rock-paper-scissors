@@ -19,7 +19,9 @@ function getComputerChoice() {
 // Code for one round
 function playRound(humanChoice) {
     const computerChoice = getComputerChoice();
-    console.log(humanChoice, computerChoice);
+
+    const summary = document.querySelector(".summary");
+    summary.textContent = `${humanChoice} ${computerChoice}`;
 
     // let messageRoundResult;
     // let messageScore;
