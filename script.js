@@ -8,6 +8,17 @@ rock.addEventListener("click", () => playRound("rock"));
 paper.addEventListener("click", () => playRound("paper"));
 scissors.addEventListener("click", () => playRound("scissors"));
 
+// Identifier whether the result box is created or not
+// By default, it doesn't exist until the player clicked a button
+let isResultBox = false;
+// Creating the result box 
+function createResultBox() {
+    const resultBox = document.createElement("div");
+    resultBox.className = "result_box";
+
+    document.body.appendChild(resultBox);
+}
+
 // Computer randomly selects "rock", "paper", or "scissors"
 function getComputerChoice() {
     const randomNum = Math.random();
@@ -16,13 +27,22 @@ function getComputerChoice() {
     return "scissors";
 }
 
-// Code for one round
+// Code for each round
 function playRound(humanChoice) {
     const computerChoice = getComputerChoice();
 
-    const summary = document.querySelector(".summary");
-    summary.textContent = `${humanChoice} ${computerChoice}`;
+    // Make sure to create the result box
+    if (!isResultBox) {
+        createResultBox();
+        isResultBox = true;
+    }
 
+    // Get all the necessary links inside the result box
+    const resultBox = document.querySelector(".result_box");
+
+    // Change the necessary content in the result box
+    resultBox.textContent = `${humanChoice} ${computerChoice}`;
+    
     // let messageRoundResult;
     // let messageScore;
     // if (humanChoice === computerChoice) {
