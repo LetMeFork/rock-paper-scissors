@@ -16,6 +16,16 @@ function createResultBox() {
     const resultBox = document.createElement("div");
     resultBox.className = "result_box";
 
+    const roundCounter = document.createElement("p");
+    roundCounter.className = "round_counter";
+
+    const summary = document.createElement("p");
+    summary.className = "summary";
+
+    const scoreBoard = document.createElement("p");
+    scoreBoard.className = "scoreboard";
+
+    resultBox.append(roundCounter, summary, scoreBoard);
     document.body.appendChild(resultBox);
 }
 
@@ -39,9 +49,14 @@ function playRound(humanChoice) {
 
     // Get all the necessary links inside the result box
     const resultBox = document.querySelector(".result_box");
+    const roundCounter = resultBox.querySelector(".round_counter");
+    const summary = resultBox.querySelector(".summary");
+    const scoreBoard = resultBox.querySelector(".scoreboard");
 
     // Change the necessary content in the result box
-    resultBox.textContent = `${humanChoice} ${computerChoice}`;
+    roundCounter.textContent = "round_counter";
+    summary.textContent = `summary: ${humanChoice} ${computerChoice}`;
+    scoreBoard.textContent = "scoreboard";
     
     // let messageRoundResult;
     // let messageScore;
